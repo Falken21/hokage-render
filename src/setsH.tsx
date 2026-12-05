@@ -354,29 +354,26 @@ export const OfficeSet: React.FC<{ p: V3; done: number; year: number }> = ({ p, 
     <group position={[0, 0, -0.4]}>
       <B p={[0, 0.55, 0]} s={[5.6, 1.1, 0.7]} tex={woodTexH("counter")} />
       <B p={[0, 1.13, 0]} s={[5.9, 0.07, 0.95]} tex={woodTexH("ctop", "#7d5a36")} />
-      {[-2.2, 0, 2.2].map((x) => (
-        <B key={x} p={[x, 1.55, 0.28]} s={[0.05, 0.8, 0.05]} c="#4a3520" />
-      ))}
     </group>
-    {/* panggung + meja utama + tangga */}
+    {/* panggung + meja utama + tangga (meja digeser maju agar petugas
+        punya ruang berdiri DI BELAKANG meja) */}
     <group position={[0, 0, -3.9]}>
       <B p={[0, 0.18, 0]} s={[6.4, 0.36, 2.6]} tex={woodTexH("stage", "#7d6242")} />
-      <B p={[0, 0.75, -0.5]} s={[4.6, 0.78, 0.9]} tex={woodTexH("desk")} />
-      <B p={[0, 1.17, -0.5]} s={[4.9, 0.06, 1.1]} tex={woodTexH("dtop", "#7d5a36")} />
+      <B p={[0, 0.75, -0.2]} s={[4.6, 0.78, 0.9]} tex={woodTexH("desk")} />
+      <B p={[0, 1.17, -0.2]} s={[4.9, 0.06, 1.1]} tex={woodTexH("dtop", "#7d5a36")} />
       <B p={[0, 0.06, 1.62]} s={[1.7, 0.12, 0.42]} c="#8a6c46" />
       <B p={[0, 0.18, 1.42]} s={[1.7, 0.12, 0.42]} c="#8a6c46" />
       <B p={[0, 0.30, 1.22]} s={[1.7, 0.12, 0.42]} c="#8a6c46" />
     </group>
-    {/* papan jenjang (tahun diegetik) */}
-    <group position={[3.9, 0, -3.9]} rotation={[0, -0.35, 0]}>
-      <B p={[0, 1.05, -0.04]} s={[1.35, 2.1, 0.07]} c="#3a2c1c" />
-      <DynTex w={512} h={800} size={[1.28, 2.0]} pos={[0, 1.05, 0.005]}
+    {/* papan jenjang (tahun diegetik) — menempel di dinding belakang,
+        di atas meja utama agar terbaca dalam bidikan meja */}
+    <group position={[-0.35, 1.95, -5.24]}>
+      <B p={[0, 0, -0.03]} s={[1.06, 1.61, 0.05]} c="#3a2c1c" />
+      <DynTex w={512} h={800} size={[1.0, 1.55]} pos={[0, 0, 0.005]}
         draw={(g, W, H) => drawSteps(g, W, H, done)} />
-      <B p={[-0.45, 0.28, 0.1]} s={[0.07, 0.6, 0.07]} c="#3a2c1c" />
-      <B p={[0.45, 0.28, 0.1]} s={[0.07, 0.6, 0.07]} c="#3a2c1c" />
     </group>
-    {/* kalender dinding */}
-    <group position={[-3.6, 2.15, -5.24]}>
+    {/* kalender dinding kiri */}
+    <group position={[-2.6, 2.15, -5.24]}>
       <B p={[0, 0, -0.03]} s={[0.78, 1.0, 0.05]} c="#8a94a2" />
       <DynTex w={512} h={640} size={[0.72, 0.94]} pos={[0, 0, 0.005]}
         draw={(g, W, H) => drawCalendar(g, W, H, year)} />

@@ -55,16 +55,18 @@ const SHOTS: ShotDef[] = [
     lookA: [-0.8, 1.1, 1.2], lookB: [-0.5, 1.1, 1.4],
     fov: 48,
   },
-  { // 2 — S2: protagonis berdiri & berjalan keluar warung
+  { // 2 — S2: protagonis berdiri & berjalan keluar warung (kamera di kiri
+    // agar warga berponsel di kanan tidak menutup jalur pandang)
     start: 110, end: 192,
-    posA: [-3.4, 1.6, 5.4], posB: [0.4, 1.55, 7.6],
-    lookA: [-1.4, 1.1, 1.0], lookB: [2.6, 1.1, 4.2],
+    posA: [-4.2, 1.7, 3.4], posB: [-1.2, 1.6, 6.8],
+    lookA: [-1.5, 1.1, 1.0], lookB: [1.8, 1.1, 3.6],
     fov: 48,
   },
-  { // 3 — S3+S4: loket kantor; STEMPEL 1 + kalender 2005→2012
+  { // 3 — S3+S4: loket kantor dari sisi kanan; STEMPEL 1 + kalender
+    // 2005→2012 ikut terbaca di dinding kiri belakang
     start: 192, end: 392,
-    posA: [OX - 2.8, 1.8, 3.2], posB: [OX - 2.1, 1.65, 2.6],
-    lookA: [OX - 0.2, 1.15, -0.6], lookB: [OX + 0.1, 1.12, -0.7],
+    posA: [OX + 3.2, 1.9, 3.8], posB: [OX + 2.7, 1.8, 3.3],
+    lookA: [OX - 0.6, 1.3, -1.0], lookB: [OX - 0.4, 1.25, -1.0],
     fov: 46,
   },
   { // 4 — S5: STEMPEL 2 di loket
@@ -73,22 +75,23 @@ const SHOTS: ShotDef[] = [
     lookA: [OX - 0.1, 1.1, -0.5], lookB: [OX - 0.1, 1.1, -0.5],
     fov: 44,
   },
-  { // 5 — S6: membawa berkas naik tangga ke meja utama (lebar)
+  { // 5 — S6: membawa berkas memutari loket, naik tangga (lebar)
     start: 474, end: 580,
-    posA: [OX - 4.4, 2.1, 2.6], posB: [OX - 3.0, 1.9, 1.4],
-    lookA: [OX + 0.2, 1.0, -2.4], lookB: [OX + 0.0, 1.05, -3.0],
-    fov: 48,
+    posA: [OX - 5.2, 2.2, 3.4], posB: [OX - 3.8, 2.0, 2.4],
+    lookA: [OX - 1.6, 1.0, -0.8], lookB: [OX - 0.6, 1.05, -2.4],
+    fov: 50,
   },
-  { // 6 — S7+S8: STEMPEL 3 & 4 di meja utama
+  { // 6 — S7+S8: STEMPEL 3 & 4 di meja utama (lebar: papan jenjang
+    // di dinding belakang ikut terbaca)
     start: 580, end: 822,
-    posA: [OX - 2.4, 1.95, -0.6], posB: [OX - 1.6, 1.75, -1.4],
-    lookA: [OX - 0.3, 1.1, -4.2], lookB: [OX - 0.3, 1.08, -4.3],
-    fov: 44,
+    posA: [OX - 3.4, 2.3, 2.8], posB: [OX - 2.9, 2.15, 2.2],
+    lookA: [OX - 0.6, 1.25, -4.4], lookB: [OX - 0.55, 1.2, -4.35],
+    fov: 50,
   },
   { // 7 — S9: dorong masuk ke dokumen empat stempel
     start: 822, end: 936,
-    posA: [OX - 1.7, 1.7, -2.3], posB: [OX - 1.0, 1.45, -3.15],
-    lookA: [OX - 0.35, 1.15, -4.35], lookB: [OX - 0.35, 1.18, -4.35],
+    posA: [OX - 0.6, 1.65, -2.2], posB: [OX + 0.05, 1.42, -2.95],
+    lookA: [OX + 0.35, 1.15, -4.1], lookB: [OX + 0.35, 1.18, -4.1],
     fov: 40,
   },
 ];
@@ -103,7 +106,7 @@ const walk = (f: number, f0: number, f1: number, a: V3, b: V3) => {
 };
 
 const pressAt = (f: number, land: number) =>
-  f < land - 12 ? 0 : f < land ? (f - (land - 12)) / 12 : f < land + 10 ? 1 - (f - land) / 10 : 0;
+  clamp01(f < land - 12 ? 0 : f < land ? (f - (land - 12)) / 12 : f < land + 10 ? 1 - (f - land) / 10 : 0);
 
 const PROTA = { shirt: "#35618E", lowerColor: "#4A3B2C" };
 
@@ -120,10 +123,12 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
     [48, 74, [-1.42, 1.66, 0.32], [0.35, 1.88, 4.62]],
     [78, 104, [0.35, 1.88, 4.62], [-1.42, 1.66, 0.32]],
   ];
-  /* S6: protagonis membawa berkas (loket → tangga → meja utama) */
-  const carry = walk(f, 474, 548, [OX - 0.5, 0, 0.75], [OX - 0.3, 0, -2.5]);
-  const climb = walk(f, 520, 548, [OX - 0.3, 0, -2.5], [OX - 0.3, 0.36, -3.15]);
-  const prota6 = f < 520 ? carry : climb;
+  /* S6: protagonis membawa berkas — MEMUTARI ujung kiri loket
+     (jalur lurus menembus loket pada versi pertama), lalu naik tangga */
+  const carryA = walk(f, 474, 504, [OX - 0.5, 0, 0.75], [OX - 3.0, 0, 0.95]);
+  const carryB = walk(f, 504, 527, [OX - 3.0, 0, 0.95], [OX - 3.0, 0, -2.05]);
+  const carryC = walk(f, 527, 556, [OX - 3.0, 0, -2.05], [OX - 0.3, 0.36, -3.15]);
+  const prota6 = f < 504 ? carryA : f < 527 ? carryB : carryC;
 
   return (
     <>
@@ -225,8 +230,6 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
                 stamps={f >= 428 ? 2 : f >= 240 ? 1 : 0} />
               <StampProp p={[OX - 0.15, COUNTER_DOC_Y + 0.05, -0.45]}
                 press={f < 330 ? pressAt(f, 240) : pressAt(f, 428)} />
-              <Fig p={[OX + 1.7, 0, 1.9]} face="calm" shirt="#6b5a7a" lowerColor="#3d3d44"
-                rotY={Math.PI - 0.3} armR={-0.3} armL={-0.3} />
             </group>
           )}
 
@@ -235,14 +238,14 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <group>
               <Fig p={[OX + 0.1, 0, -1.55]} face="keeper" gear={{ kind: "cap", color: "#5d6d4a" }}
                 shirt="#707a5f" lowerColor="#3d3d44" rotY={0.1} armR={-0.3} armL={-0.3} headRx={0.08} />
-              <Fig p={[OX + 1.15, 0.36, -4.35]} face="keeper" gear={{ kind: "cap", color: "#44586e" }}
+              <Fig p={[OX + 1.15, 0.36, -4.9]} face="keeper" gear={{ kind: "cap", color: "#44586e" }}
                 shirt="#5f6d7a" lowerColor="#3d3d44" rotY={-0.25} armR={-0.3} armL={-0.3} />
               <group position={prota6.p} rotation={[0, prota6.rotY, 0]}>
                 <Fig p={[0, 0, 0]} face="calm" gear={{ kind: "peci" }}
                   shirt={PROTA.shirt} lowerColor={PROTA.lowerColor} s={1.04}
                   armR={-0.55} armL={-0.55} armRz={-0.15} armLz={0.15} headRx={0.12}
-                  legRfwd={f < 546 ? prota6.legR : 0} legLfwd={f < 546 ? prota6.legL : 0}
-                  bobY={f < 546 ? prota6.bob : 0} />
+                  legRfwd={f < 554 ? prota6.legR : 0} legLfwd={f < 554 ? prota6.legL : 0}
+                  bobY={f < 554 ? prota6.bob : 0} />
                 {/* map berkas di kedua tangan */}
                 <group position={[0, 1.02, 0.34]} rotation={[-0.25, 0, 0]}>
                   <mesh castShadow>
@@ -252,7 +255,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
                 </group>
               </group>
               {f >= 548 && (
-                <DocumentProp p={[OX - 0.35, MAIN_DOC_Y, -4.35]} ry={-0.1} stamps={2} />
+                <DocumentProp p={[OX + 0.35, MAIN_DOC_Y, -4.1]} ry={-0.1} stamps={2} />
               )}
               <Fig p={[OX + 1.7, 0, 1.9]} face="calm" shirt="#6b5a7a" lowerColor="#3d3d44"
                 rotY={Math.PI - 0.3} armR={-0.3} armL={-0.3} />
@@ -262,17 +265,18 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           {/* bidikan 6–7: meja utama, stempel 3 & 4, dorong masuk */}
           {f >= 580 && (
             <group>
-              <Fig p={[OX + 1.15, 0.36, -4.35]} face="keeper" gear={{ kind: "cap", color: "#44586e" }}
+              <Fig p={[OX + 1.15, 0.36, -4.9]} face="keeper" gear={{ kind: "cap", color: "#44586e" }}
                 shirt="#5f6d7a" lowerColor="#3d3d44" rotY={-0.25}
                 armR={f >= 616 && f < 638 ? -1.05 : f >= 738 && f < 760 ? -1.05 : -0.45} armL={-0.3} headRx={0.12} />
-              <Fig p={[OX - 1.35, 0.36, -3.3]} face={f >= 760 ? "proud" : "calm"} gear={{ kind: "peci" }}
+              <Fig p={f < 822 ? [OX - 1.05, 0.36, -3.3] : [OX - 1.5, 0.36, -3.6]}
+                face={f >= 760 ? "proud" : "calm"} gear={{ kind: "peci" }}
                 shirt={PROTA.shirt} lowerColor={PROTA.lowerColor} rotY={2.5} s={1.04}
                 armR={-0.25} armL={-0.25} />
-              <DocumentProp p={[OX - 0.35, MAIN_DOC_Y, -4.35]} ry={-0.1}
+              <DocumentProp p={[OX + 0.35, MAIN_DOC_Y, -4.1]} ry={-0.1}
                 scale={f >= 822 ? 1.25 : 1}
                 stamps={f >= 750 ? 4 : f >= 628 ? 3 : 2} />
               {f < 822 && (
-                <StampProp p={[OX - 0.35, MAIN_DOC_Y + 0.05, -4.35]}
+                <StampProp p={[OX + 0.35, MAIN_DOC_Y + 0.05, -4.1]}
                   press={f < 700 ? pressAt(f, 628) : pressAt(f, 750)} />
               )}
             </group>
