@@ -48,8 +48,8 @@ const SHOTS: ShotDef[] = [
   { // 3 — S22: Jerman, menteri menandatangani surat — kamera dari
     // seberang meja: wajah + surat + tangan terbaca
     start: 200, end: 292,
-    posA: [GX - 1.9, 1.8, -3.6], posB: [GX - 1.6, 1.72, -3.3],
-    lookA: [GX - 0.4, 1.05, -0.7], lookB: [GX - 0.42, 1.05, -0.75],
+    posA: [GX - 2.6, 2.0, -4.6], posB: [GX - 2.3, 1.9, -4.3],
+    lookA: [GX - 0.3, 1.02, -0.55], lookB: [GX - 0.32, 1.02, -0.6],
     fov: 44,
   },
   { // 4 — S23: Jerman, selotip merah menandai disertasi
