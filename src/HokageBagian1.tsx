@@ -58,8 +58,8 @@ const SHOTS: ShotDef[] = [
   { // 2 — S2: protagonis berdiri & berjalan keluar warung (kamera di kiri
     // agar warga berponsel di kanan tidak menutup jalur pandang)
     start: 110, end: 192,
-    posA: [-4.2, 1.7, 3.4], posB: [-1.2, 1.6, 6.8],
-    lookA: [-1.5, 1.1, 1.0], lookB: [1.8, 1.1, 3.6],
+    posA: [-4.2, 1.7, 3.4], posB: [-0.6, 1.6, 7.2],
+    lookA: [-1.5, 1.1, 1.0], lookB: [2.6, 1.1, 3.9],
     fov: 48,
   },
   { // 3 — S3+S4: loket kantor dari sisi kanan; STEMPEL 1 + kalender
@@ -84,8 +84,8 @@ const SHOTS: ShotDef[] = [
   { // 6 — S7+S8: STEMPEL 3 & 4 di meja utama (lebar: papan jenjang
     // di dinding belakang ikut terbaca)
     start: 580, end: 822,
-    posA: [OX - 3.4, 2.3, 2.8], posB: [OX - 2.9, 2.15, 2.2],
-    lookA: [OX - 0.6, 1.25, -4.4], lookB: [OX - 0.55, 1.2, -4.35],
+    posA: [OX - 2.9, 2.2, 2.6], posB: [OX - 2.5, 2.05, 2.0],
+    lookA: [OX - 0.2, 1.2, -4.35], lookB: [OX - 0.15, 1.18, -4.3],
     fov: 50,
   },
   { // 7 — S9: dorong masuk ke dokumen empat stempel
@@ -268,7 +268,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
               <Fig p={[OX + 1.15, 0.36, -4.9]} face="keeper" gear={{ kind: "cap", color: "#44586e" }}
                 shirt="#5f6d7a" lowerColor="#3d3d44" rotY={-0.25}
                 armR={f >= 616 && f < 638 ? -1.05 : f >= 738 && f < 760 ? -1.05 : -0.45} armL={-0.3} headRx={0.12} />
-              <Fig p={f < 822 ? [OX - 1.05, 0.36, -3.3] : [OX - 1.5, 0.36, -3.6]}
+              <Fig p={f < 822 ? [OX - 1.35, 0.36, -3.35] : [OX - 1.5, 0.36, -3.6]}
                 face={f >= 760 ? "proud" : "calm"} gear={{ kind: "peci" }}
                 shirt={PROTA.shirt} lowerColor={PROTA.lowerColor} rotY={2.5} s={1.04}
                 armR={-0.25} armL={-0.25} />

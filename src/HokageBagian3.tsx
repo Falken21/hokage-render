@@ -32,11 +32,12 @@ const skyTex = () => ctex("hok-sky", 64, 512, (g) => {
 });
 
 const SHOTS: ShotDef[] = [
-  { // 1 — S20: ruang sidang
+  { // 1 — S20: ruang sidang (sudut lebih tinggi agar meja para pihak,
+    // map, dan meja hakim terbaca sekaligus)
     start: 0, end: 125,
-    posA: [CX - 3.4, 1.9, 4.6], posB: [CX - 2.5, 1.75, 3.9],
-    lookA: [CX + 0.1, 1.3, -2.4], lookB: [CX + 0.0, 1.3, -2.8],
-    fov: 46,
+    posA: [CX - 2.6, 2.3, 5.2], posB: [CX - 2.0, 2.15, 4.6],
+    lookA: [CX - 0.2, 1.1, -1.6], lookB: [CX - 0.1, 1.1, -2.0],
+    fov: 50,
   },
   { // 2 — S21: sapuan peta dunia (mulai di ekor napas sebelumnya)
     start: 125, end: 200,
@@ -44,10 +45,11 @@ const SHOTS: ShotDef[] = [
     lookA: [MX - 1.6, 2.2, -5.2], lookB: [MX + 1.6, 2.2, -5.2],
     fov: 48,
   },
-  { // 3 — S22: Jerman, menteri menandatangani surat
+  { // 3 — S22: Jerman, menteri menandatangani surat (3/4 samping agar
+    // surat + tangan terbaca, bukan belakang kepala)
     start: 200, end: 292,
-    posA: [GX - 2.2, 1.8, 2.2], posB: [GX - 1.7, 1.7, 1.8],
-    lookA: [GX - 0.2, 1.05, -1.3], lookB: [GX - 0.2, 1.05, -1.3],
+    posA: [GX - 2.6, 1.85, 1.4], posB: [GX - 2.2, 1.75, 1.0],
+    lookA: [GX - 0.3, 1.05, -1.15], lookB: [GX - 0.3, 1.05, -1.15],
     fov: 44,
   },
   { // 4 — S23: Jerman, selotip merah menandai disertasi
@@ -68,10 +70,12 @@ const SHOTS: ShotDef[] = [
     lookA: [AX - 1.2, 1.45, -4.2], lookB: [AX - 1.2, 1.45, -4.2],
     fov: 46,
   },
-  { // 7 — S26: Amerika, mengakui di mikrofon lalu keluar
+  { // 7 — S26: Amerika, mengakui di mikrofon lalu keluar — kamera
+    // MENYAPU mengikutinya sampai pintu yang menutup
     start: 598, end: 695,
-    posA: [AX + 0.4, 1.8, 2.4], posB: [AX + 0.0, 1.7, 1.9],
-    lookA: [AX + 1.6, 1.3, -1.8], lookB: [AX + 1.6, 1.3, -1.8],
+    posA: [AX + 0.2, 1.8, 2.5], posB: [AX + 1.6, 1.7, 2.0],
+    lookA: [AX + 1.5, 1.3, -1.8], lookB: [AX + 3.4, 1.25, -2.4],
+    mids: [{ at: 0.55, pos: [AX + 1.2, 1.75, 2.2], look: [AX + 3.4, 1.25, -2.4] }],
     fov: 46,
   },
   { // 8 — S27: Filipina, lulusan di gerbang kampus
@@ -80,17 +84,18 @@ const SHOTS: ShotDef[] = [
     lookA: [PX + 0.1, 1.3, -2.4], lookB: [PX + 0.1, 1.3, -2.4],
     fov: 46,
   },
-  { // 9 — S28: Filipina, dua map dibuka — isi vs kosong
+  { // 9 — S28: Filipina, dua map dibuka — isi vs kosong (lebih dekat)
     start: 802, end: 896,
-    posA: [PX - 1.5, 1.75, 1.5], posB: [PX - 1.0, 1.5, 1.1],
-    lookA: [PX + 0.0, 0.9, -0.9], lookB: [PX + 0.0, 0.9, -0.9],
+    posA: [PX - 1.3, 1.6, 1.2], posB: [PX - 0.8, 1.35, 0.8],
+    lookA: [PX + 0.05, 0.85, -0.9], lookB: [PX + 0.05, 0.85, -0.9],
     fov: 42,
   },
-  { // 10 — S29: Filipina, petugas menunjuk pengumuman resmi
+  { // 10 — S29: Filipina, petugas menunjuk pengumuman resmi (petugas
+    // DAN papan sama-sama di dalam bingkai)
     start: 896, end: 1031,
-    posA: [PX + 2.9, 1.95, 2.9], posB: [PX + 2.2, 1.85, 2.5],
-    lookA: [PX + 1.4, 1.2, -2.4], lookB: [PX + 1.4, 1.2, -2.4],
-    fov: 46,
+    posA: [PX + 1.4, 2.0, 3.4], posB: [PX + 0.9, 1.9, 3.0],
+    lookA: [PX + 2.25, 1.3, -2.9], lookB: [PX + 2.25, 1.3, -2.9],
+    fov: 48,
   },
 ];
 const shotAt = shotAtFactory(SHOTS);
