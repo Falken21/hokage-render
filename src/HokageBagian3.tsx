@@ -32,11 +32,11 @@ const skyTex = () => ctex("hok-sky", 64, 512, (g) => {
 });
 
 const SHOTS: ShotDef[] = [
-  { // 1 — S20: ruang sidang (sudut lebih tinggi agar meja para pihak,
-    // map, dan meja hakim terbaca sekaligus)
+  { // 1 — S20: ruang sidang dari sisi barat (3/4) — kedua map (meja
+    // penggugat + meja hakim) dan hakim terbaca sekaligus
     start: 0, end: 125,
-    posA: [CX - 2.6, 2.3, 5.2], posB: [CX - 2.0, 2.15, 4.6],
-    lookA: [CX - 0.2, 1.1, -1.6], lookB: [CX - 0.1, 1.1, -2.0],
+    posA: [CX - 4.6, 2.0, 3.4], posB: [CX - 4.1, 1.9, 3.0],
+    lookA: [CX + 0.2, 1.15, -2.2], lookB: [CX + 0.1, 1.12, -2.3],
     fov: 50,
   },
   { // 2 — S21: sapuan peta dunia (mulai di ekor napas sebelumnya)
@@ -45,11 +45,11 @@ const SHOTS: ShotDef[] = [
     lookA: [MX - 1.6, 2.2, -5.2], lookB: [MX + 1.6, 2.2, -5.2],
     fov: 48,
   },
-  { // 3 — S22: Jerman, menteri menandatangani surat (3/4 samping agar
-    // surat + tangan terbaca, bukan belakang kepala)
+  { // 3 — S22: Jerman, menteri menandatangani surat — kamera dari
+    // seberang meja: wajah + surat + tangan terbaca
     start: 200, end: 292,
-    posA: [GX - 2.6, 1.85, 1.4], posB: [GX - 2.2, 1.75, 1.0],
-    lookA: [GX - 0.3, 1.05, -1.15], lookB: [GX - 0.3, 1.05, -1.15],
+    posA: [GX - 1.9, 1.8, -3.6], posB: [GX - 1.6, 1.72, -3.3],
+    lookA: [GX - 0.4, 1.05, -0.7], lookB: [GX - 0.42, 1.05, -0.75],
     fov: 44,
   },
   { // 4 — S23: Jerman, selotip merah menandai disertasi
