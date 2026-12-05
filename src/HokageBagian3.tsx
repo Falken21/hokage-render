@@ -93,7 +93,7 @@ const SHOTS: ShotDef[] = [
   { // 10 — S29: Filipina, petugas menunjuk pengumuman resmi (petugas
     // DAN papan sama-sama di dalam bingkai)
     start: 896, end: 1031,
-    posA: [PX + 0.6, 2.1, 4.1], posB: [PX + 1.3, 1.8, 2.5],
+    posA: [PX + 0.2, 2.0, 3.6], posB: [PX + 2.6, 1.85, 2.9],
     lookA: [PX + 2.25, 1.3, -2.9], lookB: [PX + 2.25, 1.3, -2.9],
     fov: 48,
   },
@@ -280,7 +280,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           {f >= 896 && (
             <Fig p={[PX + 2.5, 0, -2.2]} face="keeper" gear={{ kind: "cap", color: "#31456b" }}
               shirt="#31456b" lowerColor="#2c2c33" rotY={2.31}
-              armR={-1.5} armL={-0.3} armRz={-0.35 + Math.sin(f * 0.08) * 0.05} headRx={0.05} />
+              armR={-1.5} armL={-0.3} armRz={-0.35 + Math.sin(f * 0.08) * 0.09} headRx={0.05} />
           )}
         </group>
       )}
