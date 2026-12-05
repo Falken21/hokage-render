@@ -35,7 +35,7 @@ const SHOTS: ShotDef[] = [
   { // 1 — S20: ruang sidang dari sisi barat (3/4) — kedua map (meja
     // penggugat + meja hakim) dan hakim terbaca sekaligus
     start: 0, end: 125,
-    posA: [CX - 4.6, 2.0, 3.4], posB: [CX - 4.1, 1.9, 3.0],
+    posA: [CX - 5.4, 2.2, 4.3], posB: [CX - 3.6, 1.85, 2.6],
     lookA: [CX + 0.2, 1.15, -2.2], lookB: [CX + 0.1, 1.12, -2.3],
     fov: 50,
   },
@@ -48,25 +48,25 @@ const SHOTS: ShotDef[] = [
   { // 3 — S22: Jerman, menteri menandatangani surat — kamera dari
     // seberang meja: wajah + surat + tangan terbaca
     start: 200, end: 292,
-    posA: [GX - 2.6, 2.0, -4.6], posB: [GX - 2.3, 1.9, -4.3],
+    posA: [GX - 3.1, 2.1, -5.2], posB: [GX - 2.0, 1.82, -3.9],
     lookA: [GX - 0.3, 1.02, -0.55], lookB: [GX - 0.32, 1.02, -0.6],
     fov: 44,
   },
   { // 4 — S23: Jerman, selotip merah menandai disertasi
     start: 292, end: 388,
-    posA: [GX + 1.9, 1.65, 0.9], posB: [GX + 1.6, 1.55, 0.6],
+    posA: [GX + 2.3, 1.75, 1.3], posB: [GX + 1.3, 1.5, 0.3],
     lookA: [GX + 0.8, 1.1, -1.35], lookB: [GX + 0.8, 1.1, -1.35],
     fov: 40,
   },
   { // 5 — S24: Jerman, gelar ditarik; menteri keluar ruangan
     start: 388, end: 494,
-    posA: [GX - 3.2, 2.0, 3.4], posB: [GX - 2.4, 1.9, 2.9],
+    posA: [GX - 3.8, 2.15, 4.1], posB: [GX - 1.9, 1.85, 2.4],
     lookA: [GX + 1.2, 1.5, -3.4], lookB: [GX + 1.0, 1.45, -3.2],
     fov: 48,
   },
   { // 6 — S25: Amerika, baris riwayat dihapus satu per satu
     start: 494, end: 598,
-    posA: [AX - 3.0, 1.9, 1.6], posB: [AX - 2.4, 1.8, 1.2],
+    posA: [AX - 3.6, 2.0, 2.2], posB: [AX - 1.9, 1.7, 0.7],
     lookA: [AX - 1.2, 1.45, -4.2], lookB: [AX - 1.2, 1.45, -4.2],
     fov: 46,
   },
@@ -80,20 +80,20 @@ const SHOTS: ShotDef[] = [
   },
   { // 8 — S27: Filipina, lulusan di gerbang kampus
     start: 695, end: 802,
-    posA: [PX - 2.8, 1.85, 3.2], posB: [PX - 2.1, 1.75, 2.7],
+    posA: [PX - 3.4, 2.0, 3.9], posB: [PX - 1.6, 1.65, 2.1],
     lookA: [PX + 0.1, 1.3, -2.4], lookB: [PX + 0.1, 1.3, -2.4],
     fov: 46,
   },
   { // 9 — S28: Filipina, dua map dibuka — isi vs kosong (lebih dekat)
     start: 802, end: 896,
-    posA: [PX - 1.3, 1.6, 1.2], posB: [PX - 0.8, 1.35, 0.8],
+    posA: [PX - 1.7, 1.75, 1.7], posB: [PX - 0.5, 1.25, 0.5],
     lookA: [PX + 0.05, 0.85, -0.9], lookB: [PX + 0.05, 0.85, -0.9],
     fov: 42,
   },
   { // 10 — S29: Filipina, petugas menunjuk pengumuman resmi (petugas
     // DAN papan sama-sama di dalam bingkai)
     start: 896, end: 1031,
-    posA: [PX + 1.4, 2.0, 3.4], posB: [PX + 0.9, 1.9, 3.0],
+    posA: [PX + 0.6, 2.1, 4.1], posB: [PX + 1.3, 1.8, 2.5],
     lookA: [PX + 2.25, 1.3, -2.9], lookB: [PX + 2.25, 1.3, -2.9],
     fov: 48,
   },
@@ -147,12 +147,12 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           <CourtSet p={[CX, 0, 0]} />
           <Fig p={[CX + 0.2, 0.72, -4.35]} face="keeper" gear={{ kind: "peci" }}
             shirt="#2E3440" lowerColor="#23262e" seated s={1.05}
-            armR={-0.5} armL={-0.4} headRx={0.05} />
+            armR={-0.5} armL={-0.4 + Math.sin(f * 0.06) * 0.04} headRx={0.05 + Math.sin(f * 0.05) * 0.02} />
           <Gavel p={[CX + 1.15, 1.79, -3.55]} knock={knock} />
           {/* penggugat: menutup mapnya lalu menariknya kembali */}
           <Fig p={[CX - 1.9, 0, 1.5]} face={f < 40 ? "calm" : "sad"}
             shirt="#7a5a3a" lowerColor="#3d3d44" seated rotY={Math.PI - 0.4}
-            armR={-0.6} armL={-0.6} armRz={-0.15} armLz={0.15} headRx={0.15} />
+            armR={-0.6} armL={-0.6} armRz={-0.15} armLz={0.15} headRx={0.15 + Math.sin(f * 0.055 + 2) * 0.025} />
           <group position={[CX - 1.55 - pullK * 0.5, 1.005, 0.35 + pullK * 0.35]} rotation={[0, 0.4 - pullK * 0.25, 0]}>
             <FolderProp p={[0, 0, 0]} label="BERKAS" sub="GUGATAN PERTAMA" color="#8a6a3a" openK={1 - pullK} />
           </group>
@@ -162,11 +162,11 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           </group>
           <Fig p={[CX + 1.9, 0, 1.5]} face="calm"
             shirt="#4a5d7a" lowerColor="#3d3d44" seated rotY={Math.PI + 0.4}
-            armR={-0.35} armL={-0.35} headRx={0.08} />
+            armR={-0.35} armL={-0.35 + Math.sin(f * 0.07 + 1) * 0.04} headRx={0.08} />
           <Fig p={[CX - 1.2, 0.05, 2.65]} face="calm" shirt="#6b5a7a" lowerColor="#3d3d44"
-            seated rotY={0.1} armR={-0.3} armL={-0.3} />
+            seated rotY={0.1} armR={-0.3} armL={-0.3} headRy={Math.sin(f * 0.04) * 0.07} />
           <Fig p={[CX + 1.3, 0.05, 3.65]} face="calm" shirt="#5d7a4a" lowerColor="#4A3B2C"
-            seated rotY={-0.15} armR={-0.3} armL={-0.3} />
+            seated rotY={-0.15} armR={-0.3} armL={-0.3} headRy={Math.sin(f * 0.045 + 3) * 0.07} />
         </group>
       )}
 
@@ -192,16 +192,16 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           {f < 292 && (
             <Fig p={[GX - 0.45, 0, -0.3]} face="type"
               shirt="#33383F" lowerColor="#23262e" seated rotY={Math.PI - 0.12}
-              armR={-0.85 + Math.sin(f * 0.35) * 0.05} armL={-0.45} armRz={-0.2} armLz={0.15} headRx={0.4} />
+              armR={-0.85 + Math.sin(f * 0.35) * 0.09} armL={-0.45} armRz={-0.2} armLz={0.15} headRx={0.4 + Math.sin(f * 0.05) * 0.018} />
           )}
           {f >= 292 && f < 388 && (
             <group>
               <Fig p={[GX + 0.95, 0, -2.2]} face="type" gear={{ kind: "cap", color: "#5d6d4a" }}
                 shirt="#707a5f" lowerColor="#3d3d44" seated rotY={0.15}
-                armR={-0.95 + Math.sin(f * 0.4) * 0.06} armL={-0.4} armRz={-0.2} armLz={0.15} headRx={0.38} />
+                armR={-0.95 + Math.sin(f * 0.4) * 0.06} armL={-0.4} armRz={-0.2} armLz={0.15} headRx={0.38 + Math.sin(f * 0.05 + 1) * 0.02} />
               <Fig p={[GX - 0.45, 0, -0.3]} face="sad"
                 shirt="#33383F" lowerColor="#23262e" seated rotY={Math.PI - 0.12}
-                armR={-0.4} armL={-0.4} headRx={0.3} />
+                armR={-0.4} armL={-0.4} headRx={0.3 + Math.sin(f * 0.045) * 0.02} />
             </group>
           )}
           {f >= 388 && (
@@ -232,7 +232,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <group>
               <Fig p={[AX + 0.6, 0, -3.6]} face={f < 530 ? "calm" : "sad"}
                 shirt="#4a3a5e" lowerColor="#2c2c33" rotY={-0.7}
-                armR={-0.3} armL={-0.3} headRx={0.1} />
+                armR={f >= 545 && f < 578 ? -0.95 : -0.3} armL={-0.3} headRx={0.1 + Math.sin(f * 0.05 + 2) * 0.025} />
               <Fig p={[AX - 0.7, 0, -3.3]} face="type" gear={{ kind: "cap", color: "#5d6d4a" }}
                 shirt="#707a5f" lowerColor="#3d3d44" rotY={0.35}
                 armR={-1.15} armL={-0.35} armRz={Math.sin(f * 0.45) * 0.16} headRx={0.3} />
@@ -262,7 +262,9 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           <PhilippinesSet p={[PX, 0, 0]} />
           <Fig p={[PX - 0.4, 0, -1.9]} face={f < 802 ? "proud" : "calm"} gear={{ kind: "cap", color: "#c9a44c" }}
             shirt="#e8e2d4" lowerColor="#3d3d44" rotY={f >= 896 ? 0.6 : 0.35} s={1.05}
-            armR={-0.55} armL={-0.55} armRz={-0.15} armLz={0.15} headRx={0.1} />
+            armR={-0.55} armL={-0.55} armRz={-0.15} armLz={0.15} headRx={0.1}
+            headRy={f >= 896 ? 0.45 * seg(f, 915, 940) : Math.sin(f * 0.04) * 0.08}
+            bobY={f < 802 ? Math.abs(Math.sin(f * 0.11)) * 0.012 : 0} />
           {/* map diploma di tangan lulusan */}
           <group position={[PX - 0.22, 1.02, -1.52]} rotation={[-0.3, 0.4, 0]}>
             <FolderProp p={[0, 0, 0]} scale={0.8} label="DIPLOMA" sub="DOKUMEN PRIBADI" color="#a8842c" openK={0} />
@@ -278,7 +280,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           {f >= 896 && (
             <Fig p={[PX + 2.5, 0, -2.2]} face="keeper" gear={{ kind: "cap", color: "#31456b" }}
               shirt="#31456b" lowerColor="#2c2c33" rotY={2.31}
-              armR={-1.5} armL={-0.3} armRz={-0.35} headRx={0.05} />
+              armR={-1.5} armL={-0.3} armRz={-0.35 + Math.sin(f * 0.08) * 0.05} headRx={0.05} />
           )}
         </group>
       )}
