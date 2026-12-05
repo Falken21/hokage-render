@@ -65,7 +65,7 @@ const SHOTS: ShotDef[] = [
   { // 3 — S3+S4: loket kantor dari sisi kanan; STEMPEL 1 + kalender
     // 2005→2012 ikut terbaca di dinding kiri belakang
     start: 192, end: 392,
-    posA: [OX + 3.2, 1.9, 3.8], posB: [OX + 2.7, 1.8, 3.3],
+    posA: [OX + 3.6, 2.0, 4.4], posB: [OX + 2.3, 1.75, 2.9],
     lookA: [OX - 0.6, 1.3, -1.0], lookB: [OX - 0.4, 1.25, -1.0],
     fov: 46,
   },
@@ -84,7 +84,7 @@ const SHOTS: ShotDef[] = [
   { // 6 — S7+S8: STEMPEL 3 & 4 di meja utama (lebar: papan jenjang
     // di dinding belakang ikut terbaca)
     start: 580, end: 822,
-    posA: [OX - 2.9, 2.2, 2.6], posB: [OX - 2.5, 2.05, 2.0],
+    posA: [OX - 3.3, 2.3, 3.1], posB: [OX - 2.2, 1.95, 1.6],
     lookA: [OX - 0.2, 1.2, -4.35], lookB: [OX - 0.15, 1.18, -4.3],
     fov: 50,
   },
@@ -222,10 +222,12 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <group>
               <Fig p={[OX + 0.1, 0, -1.55]} face="keeper" gear={{ kind: "cap", color: "#5d6d4a" }}
                 shirt="#707a5f" lowerColor="#3d3d44" rotY={0.1}
-                armR={f >= 228 && f < 250 ? -1.05 : f >= 416 && f < 438 ? -1.05 : -0.45} armL={-0.3} headRx={0.12} />
+                armR={f >= 228 && f < 250 ? -1.05 : f >= 416 && f < 438 ? -1.05 : -0.45}
+                armL={-0.3 + Math.sin(f * 0.07) * 0.045} headRx={0.12 + Math.sin(f * 0.05) * 0.022} />
               <Fig p={[OX - 0.5, 0, 0.75]} face="calm" gear={{ kind: "peci" }}
                 shirt={PROTA.shirt} lowerColor={PROTA.lowerColor} rotY={Math.PI + 0.15} s={1.04}
-                armR={-0.35} armL={-0.35} headRx={0.1} />
+                armR={-0.35} armL={-0.35} headRx={0.1}
+                headRy={-0.28 * seg(f, 295, 315) * (1 - seg(f, 362, 384))} />
               <DocumentProp p={[OX - 0.15, COUNTER_DOC_Y, -0.45]} ry={0.12}
                 stamps={f >= 428 ? 2 : f >= 240 ? 1 : 0} />
               <StampProp p={[OX - 0.15, COUNTER_DOC_Y + 0.05, -0.45]}
@@ -267,7 +269,8 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <group>
               <Fig p={[OX + 1.15, 0.36, -4.9]} face="keeper" gear={{ kind: "cap", color: "#44586e" }}
                 shirt="#5f6d7a" lowerColor="#3d3d44" rotY={-0.25}
-                armR={f >= 616 && f < 638 ? -1.05 : f >= 738 && f < 760 ? -1.05 : -0.45} armL={-0.3} headRx={0.12} />
+                armR={f >= 616 && f < 638 ? -1.05 : f >= 738 && f < 760 ? -1.05 : -0.45}
+                armL={-0.3 + Math.sin(f * 0.06 + 1) * 0.045} headRx={0.12 + Math.sin(f * 0.045 + 1) * 0.022} />
               <Fig p={f < 822 ? [OX - 1.35, 0.36, -3.35] : [OX - 1.5, 0.36, -3.6]}
                 face={f >= 760 ? "proud" : "calm"} gear={{ kind: "peci" }}
                 shirt={PROTA.shirt} lowerColor={PROTA.lowerColor} rotY={2.5} s={1.04}
