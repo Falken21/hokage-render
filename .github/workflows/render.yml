@@ -1,0 +1,79 @@
+name: Hokage Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "Bagian (1 / 3)"
+        required: true
+        default: "1"
+      mode:
+        description: "stills (QA) atau render (penuh, 4 chunk)"
+        required: true
+        default: "stills"
+
+jobs:
+  stills:
+    if: ${{ inputs.mode == 'stills' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Stills Bagian 1
+        if: ${{ inputs.part == '1' }}
+        run: |
+          mkdir -p out/stills
+          for f in 40 80 150 210 260 330 430 500 560 640 760 850 920; do
+            npx remotion still src/index.ts HokageB1 out/stills/f$f.png --frame=$f
+          done
+      - name: Stills Bagian 3
+        if: ${{ inputs.part == '3' }}
+        run: |
+          mkdir -p out/stills
+          for f in 30 60 100 160 240 320 420 470 540 640 670 740 850 880 960 1010; do
+            npx remotion still src/index.ts HokageB3 out/stills/f$f.png --frame=$f
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-p${{ inputs.part }}
+          path: out/stills
+
+  render:
+    if: ${{ inputs.mode == 'render' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: "1", comp: HokageB1, chunk: 0, frames: "0-233" }
+          - { part: "1", comp: HokageB1, chunk: 234, frames: "234-467" }
+          - { part: "1", comp: HokageB1, chunk: 468, frames: "468-701" }
+          - { part: "1", comp: HokageB1, chunk: 702, frames: "702-935" }
+          - { part: "3", comp: HokageB3, chunk: 0, frames: "0-257" }
+          - { part: "3", comp: HokageB3, chunk: 258, frames: "258-515" }
+          - { part: "3", comp: HokageB3, chunk: 516, frames: "516-773" }
+          - { part: "3", comp: HokageB3, chunk: 774, frames: "774-1030" }
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ matrix.part == inputs.part }}
+      - uses: actions/setup-node@v4
+        if: ${{ matrix.part == inputs.part }}
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        if: ${{ matrix.part == inputs.part }}
+      - name: Render chunk
+        if: ${{ matrix.part == inputs.part }}
+        run: npx remotion render src/index.ts ${{ matrix.comp }} out/part${{ matrix.chunk }}.mp4 --frames=${{ matrix.frames }} --concurrency=4
+      - uses: actions/upload-artifact@v4
+        if: ${{ matrix.part == inputs.part }}
+        with:
+          name: p${{ matrix.part }}-part-${{ matrix.chunk }}
+          path: out/part${{ matrix.chunk }}.mp4
