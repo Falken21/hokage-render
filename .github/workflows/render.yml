@@ -28,7 +28,7 @@ jobs:
         if: ${{ inputs.part == '1' }}
         run: |
           mkdir -p out/stills
-          for f in 30 60 90 130 150 175 186 200 218 232 246 262 300 340 356 380 395 410 423 432 452 470 490 512 530 544 550 566 582 600 630 660 690 722 756 800 850 900; do
+          for f in 30 60 90 130 150 175 186 200 218 232 240 246 262 300 340 356 380 395 410 423 432 446 452 470 490 512 530 544 550 566 582 600 630 660 690 722 756 800 850 900; do
             npx remotion still src/index.ts HokageB1 out/stills/f$f.png --frame=$f
           done
       - name: Stills Bagian 3
