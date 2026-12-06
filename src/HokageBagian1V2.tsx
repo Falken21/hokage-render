@@ -1,6 +1,6 @@
 import React from "react";
 import * as THREE from "three";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import {
   RigCam, camAt, shotAtFactory, driftPos, driftLook, addV, seg, clamp01, lerp, ctex,
@@ -493,6 +493,15 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
 
 export const HokageBagian1V2: React.FC = () => {
   const frame = useCurrentFrame();
+  /* SISIPAN FOTOREAL (aturan terkunci 5 Des; tambahan Falken 6 Des 08:54):
+     gambar AI kita sendiri, layar penuh, potong keras masuk/keluar, tepat
+     pada frasa yang menyebut benda/peristiwa nyata. Audio tidak bergeser.
+     R1 f40–76 (S1 "ijazah Hokage ketujuh") — close-up ijazah generik.
+     R2 f584–620 (S7 "Periode pertamanya…") — pelantikan dari belakang. */
+  const insert =
+    frame >= 40 && frame < 76 ? "hokage/insert-r1.jpg"
+    : frame >= 584 && frame < 620 ? "hokage/insert-r2.jpg"
+    : null;
   return (
     <AbsoluteFill style={{ backgroundColor: "#a9cbe9" }}>
       <ThreeCanvas
@@ -506,6 +515,11 @@ export const HokageBagian1V2: React.FC = () => {
       >
         <Scene frame={frame} />
       </ThreeCanvas>
+      {insert && (
+        <AbsoluteFill>
+          <Img src={staticFile(insert)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
