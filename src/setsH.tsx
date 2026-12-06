@@ -603,7 +603,7 @@ export const AmericaSet: React.FC<{ p: V3; erased: number; doorK: number; t?: nu
     <Room p={[0, 0, 0]} floor="#7d6242" />
     {/* bendera Amerika (v2): kecil di atas kiri papan riwayat untuk
         bidikan S25 + berdiri di samping pintu untuk bidikan S26 */}
-    <FlagProp p={[-2.62, 1.45, -4.72]} kind="US" t={t} poleH={1.55} fw={0.56} fh={0.37} />
+    <FlagProp p={[-2.35, 1.45, -4.72]} kind="US" t={t} poleH={2.1} fw={0.56} fh={0.37} />
     <FlagProp p={[3.55, 0, -3.35]} kind="US" t={t + 0.9} poleH={2.3} fw={0.8} fh={0.53} />
     <group position={[-1.5, 0, -4.6]} rotation={[0, 0.15, 0]}>
       <B p={[0, 1.45, -0.05]} s={[2.5, 2.9, 0.09]} tex={woodTexH("cvframe")} />
@@ -656,7 +656,7 @@ export const PhilippinesSet: React.FC<{ p: V3; t?: number }> = ({ p, t = 0 }) =>
   <group position={p}>
     <Room p={[0, 0, 0]} floor="#93a06b" />
     {/* bendera Filipina di depan gerbang kampus, kiri lulusan (v2) */}
-    <FlagProp p={[-1.5, 0, -4.35]} kind="PH" t={t} poleH={2.6} fw={0.85} fh={0.56} />
+    <FlagProp p={[-1.05, 0, -4.35]} kind="PH" t={t} poleH={2.3} fw={0.85} fh={0.56} />
     <group position={[0, 0, -4.4]}>
       {[-2.3, 2.3].map((x) => (
         <group key={x} position={[x, 0, 0]}>
