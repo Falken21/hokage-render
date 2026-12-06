@@ -324,6 +324,102 @@ export const drawWorldMap = (
   });
 };
 
+/* ---------- BENDERA NEGARA (prosedural, berkibar) ---------- */
+/* Digambar akurat bentuk+warna: Jerman hitam-merah-emas horizontal;
+   AS stars & stripes (garis 13 + kanton biru berbintang titik);
+   Filipina biru-merah + segitiga putih bermatahari emas. Kibaran:
+   kanvas dasar datar dipotong 30 irisan vertikal, tiap irisan digeser
+   sinus (amplitudo membesar ke ujung bebas) + bayangan gelombang. */
+export type FlagKind = "DE" | "US" | "PH";
+
+const star5Path = (g: CanvasRenderingContext2D, cx: number, cy: number, r: number) => {
+  g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rad = i % 2 === 0 ? r : r * 0.42;
+    const x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad;
+    i === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+  }
+  g.closePath();
+};
+
+const flagBaseCache = new Map<FlagKind, HTMLCanvasElement>();
+const flagBase = (kind: FlagKind): HTMLCanvasElement => {
+  const hit = flagBaseCache.get(kind);
+  if (hit) return hit;
+  const cv = document.createElement("canvas");
+  cv.width = 256; cv.height = 168;
+  const g = cv.getContext("2d")!;
+  const W = 256, H = 168;
+  if (kind === "DE") {
+    g.fillStyle = "#000000"; g.fillRect(0, 0, W, H / 3);
+    g.fillStyle = "#DD0000"; g.fillRect(0, H / 3, W, H / 3);
+    g.fillStyle = "#FFCC00"; g.fillRect(0, (2 * H) / 3, W, H / 3);
+  } else if (kind === "US") {
+    const sh = H / 13;
+    for (let i = 0; i < 13; i++) {
+      g.fillStyle = i % 2 === 0 ? "#B22234" : "#FFFFFF";
+      g.fillRect(0, i * sh, W, sh + 1);
+    }
+    g.fillStyle = "#3C3B6E"; g.fillRect(0, 0, W * 0.42, sh * 7);
+    g.fillStyle = "#FFFFFF";
+    for (let r = 0; r < 9; r++) {
+      const cols = r % 2 === 0 ? 6 : 5;
+      for (let c = 0; c < cols; c++) {
+        g.beginPath();
+        g.arc(10 + c * 17 + (r % 2 === 0 ? 0 : 8.5), 9 + r * 9.6, 3.1, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+  } else {
+    g.fillStyle = "#0038A8"; g.fillRect(0, 0, W, H / 2);
+    g.fillStyle = "#CE1126"; g.fillRect(0, H / 2, W, H / 2);
+    // segitiga putih di sisi tiang
+    g.fillStyle = "#FFFFFF";
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(112, H / 2); g.lineTo(0, H); g.closePath(); g.fill();
+    // matahari emas: cakram + 8 sinar
+    const sx = 40, sy = H / 2;
+    g.strokeStyle = "#FCD116"; g.lineWidth = 4; g.lineCap = "round";
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4;
+      g.beginPath();
+      g.moveTo(sx + Math.cos(ang) * 15, sy + Math.sin(ang) * 15);
+      g.lineTo(sx + Math.cos(ang) * 25, sy + Math.sin(ang) * 25);
+      g.stroke();
+    }
+    g.fillStyle = "#FCD116";
+    g.beginPath(); g.arc(sx, sy, 12, 0, Math.PI * 2); g.fill();
+    // tiga bintang kecil di sudut segitiga
+    star5Path(g, 15, 15, 6.5); g.fill();
+    star5Path(g, 15, H - 15, 6.5); g.fill();
+    star5Path(g, 96, H / 2, 6.5); g.fill();
+  }
+  g.strokeStyle = "rgba(0,0,0,0.28)"; g.lineWidth = 3; g.strokeRect(1, 1, W - 2, H - 2);
+  flagBaseCache.set(kind, cv);
+  return cv;
+};
+
+export const drawFlag = (
+  g: CanvasRenderingContext2D, W: number, H: number,
+  kind: FlagKind, t: number,
+) => {
+  const base = flagBase(kind);
+  const slices = 30;
+  const sw = W / slices;
+  for (let i = 0; i < slices; i++) {
+    const u = i / slices;
+    const phase = u * 4.6 - t * 5.2;
+    const dy = Math.sin(phase) * H * 0.05 * u;
+    g.drawImage(
+      base, u * base.width, 0, base.width / slices, base.height,
+      i * sw, dy, sw + 1, H,
+    );
+    const sh = 0.5 + 0.5 * Math.sin(phase + 0.9);
+    g.fillStyle = `rgba(10,16,30,${(1 - sh) * 0.15})`;
+    g.fillRect(i * sw, dy, sw + 1, H);
+  }
+};
+
 /* ---------- GELEMBUNG BISIKAN (E4) ---------- */
 export const drawWhisper = (g: CanvasRenderingContext2D, W: number, H: number, growK: number, alpha = 1) => {
   g.clearRect(0, 0, W, H);

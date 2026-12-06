@@ -2,7 +2,7 @@ import React from "react";
 import * as THREE from "three";
 import { ctex, clamp01, type V3 } from "./rig";
 import { DynTex, genLogoTexture } from "./screens2";
-import { drawDocH, drawWorldMap, rr } from "./screensH";
+import { drawDocH, drawWorldMap, drawFlag, rr, type FlagKind } from "./screensH";
 
 // ============================================================
 // SET HOKAGE IJAZAH (API kit fans-render): kantor pendaftaran,
@@ -40,6 +40,54 @@ export const GenPlaque: React.FC<{ size?: number }> = ({ size = 0.6 }) => (
     </mesh>
   </group>
 );
+
+/* ---------- BENDERA NEGARA di tiang kecil (berkibar, dua sisi) ---------- */
+const FlagPlane: React.FC<{ kind: FlagKind; t: number; size: [number, number] }> = ({ kind, t, size }) => {
+  const { cv, tex } = React.useMemo(() => {
+    const cv = document.createElement("canvas");
+    cv.width = 256; cv.height = 168;
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return { cv, tex };
+  }, []);
+  const g = cv.getContext("2d")!;
+  g.clearRect(0, 0, 256, 168);
+  drawFlag(g, 256, 168, kind, t);
+  tex.needsUpdate = true;
+  return (
+    <mesh>
+      <planeGeometry args={size} />
+      <meshBasicMaterial map={tex} toneMapped={false} side={THREE.DoubleSide} transparent />
+    </mesh>
+  );
+};
+
+export const FlagProp: React.FC<{
+  p: V3; kind: FlagKind; t: number;
+  poleH?: number; fw?: number; fh?: number; appear?: number; desk?: boolean;
+}> = ({ p, kind, t, poleH = 2.3, fw = 0.8, fh = 0.53, appear = 1, desk = false }) => {
+  const a = Math.max(0.001, appear);
+  return (
+    <group position={p} scale={[a, a, a]}>
+      {desk ? (
+        <Cyl p={[0, 0.015, 0]} a={[0.05, 0.065, 0.03]} c="#3a2c1c" />
+      ) : (
+        <Cyl p={[0, 0.025, 0]} a={[0.09, 0.12, 0.05]} c="#3a2c1c" />
+      )}
+      <Cyl p={[0, poleH / 2, 0]} a={[0.014, 0.018, poleH]} c="#7a6248" />
+      <mesh position={[0, poleH + 0.03, 0]} castShadow>
+        <sphereGeometry args={[0.03, 10, 8]} />
+        <meshStandardMaterial color="#c9a44c" metalness={0.6} roughness={0.35} />
+      </mesh>
+      <group position={[0.014, poleH - fh - 0.015, 0]}>
+        <group position={[fw / 2, fh / 2, 0]}>
+          <FlagPlane kind={kind} t={t} size={[fw, fh]} />
+        </group>
+      </group>
+    </group>
+  );
+};
 
 const woodTexH = (key: string, base = "#6d4c2f") =>
   ctex(`hok-wood-${key}`, 256, 256, (g) => {
@@ -481,7 +529,11 @@ export const MapRoomSet: React.FC<{ p: V3; lit: [number, number, number]; pulse:
       <B p={[0, 0, -0.05]} s={[6.6, 3.5, 0.09]} tex={woodTexH("mapframe")} />
       <DynTex w={1024} h={640} size={[6.3, 3.2]} pos={[0, 0, 0.005]}
         draw={(g, W, H) => drawWorldMap(g, W, H, lit, pulse)} />
-      <group position={[0, -1.60, 0.06]}><GenPlaque size={0.44} /></group>
+      {/* v2: TANPA plakat Gen di segmen peta/asing (perintah Falken).
+          Bendera kecil di titik tiap negara, muncul mengikuti lit. */}
+      <FlagProp p={[-0.10, 1.10, 0.14]} kind="DE" t={pulse} poleH={0.44} fw={0.48} fh={0.29} appear={lit[0]} />
+      <FlagProp p={[-2.30, 0.85, 0.14]} kind="US" t={pulse + 0.7} poleH={0.44} fw={0.48} fh={0.29} appear={lit[1]} />
+      <FlagProp p={[1.61, 0.08, 0.14]} kind="PH" t={pulse + 1.4} poleH={0.44} fw={0.48} fh={0.29} appear={lit[2]} />
     </group>
     <B p={[-3.6, 0.45, -2.6]} s={[0.8, 0.9, 0.6]} c="#707a68" />
     <group position={[3.8, 0, -2.2]}>
@@ -495,11 +547,13 @@ export const MapRoomSet: React.FC<{ p: V3; lit: [number, number, number]; pulse:
 );
 
 /* ---------- SET VIGNETTE JERMAN ---------- */
-export const GermanySet: React.FC<{ p: V3; signed: number; tapes: number; frameK: number }> = ({ p, signed, tapes, frameK }) => (
+export const GermanySet: React.FC<{ p: V3; signed: number; tapes: number; frameK: number; t?: number }> = ({ p, signed, tapes, frameK, t = 0 }) => (
   <group position={p}>
     <Room p={[0, 0, 0]} floor="#8a7350" />
     <B p={[0, 0.52, -1.2]} s={[3.6, 1.04, 1.1]} tex={woodTexH("gdesk")} />
     <B p={[0, 1.07, -1.2]} s={[3.9, 0.06, 1.3]} tex={woodTexH("gdtop", "#7d5a36")} />
+    {/* bendera Jerman kecil di atas meja (v2) */}
+    <FlagProp p={[1.52, 1.10, -1.58]} kind="DE" t={t} poleH={0.52} fw={0.46} fh={0.30} desk />
     {/* surat pengunduran diri */}
     <group position={[-0.5, 1.115, -1.1]} rotation={[0, 0.15, 0]}>
       <B p={[0, 0.008, 0]} s={[0.42, 0.016, 0.54]} c="#f4efe0" />
@@ -544,9 +598,11 @@ export const GermanySet: React.FC<{ p: V3; signed: number; tapes: number; frameK
 );
 
 /* ---------- SET VIGNETTE AMERIKA ---------- */
-export const AmericaSet: React.FC<{ p: V3; erased: number; doorK: number }> = ({ p, erased, doorK }) => (
+export const AmericaSet: React.FC<{ p: V3; erased: number; doorK: number; t?: number }> = ({ p, erased, doorK, t = 0 }) => (
   <group position={p}>
     <Room p={[0, 0, 0]} floor="#7d6242" />
+    {/* bendera Amerika berdiri di samping papan riwayat (v2) */}
+    <FlagProp p={[-3.55, 0, -3.05]} kind="US" t={t} poleH={2.3} fw={0.8} fh={0.53} />
     <group position={[-1.5, 0, -4.6]} rotation={[0, 0.15, 0]}>
       <B p={[0, 1.45, -0.05]} s={[2.5, 2.9, 0.09]} tex={woodTexH("cvframe")} />
       <DynTex w={512} h={600} size={[2.36, 2.76]} pos={[0, 1.45, 0.005]}
@@ -594,9 +650,11 @@ export const AmericaSet: React.FC<{ p: V3; erased: number; doorK: number }> = ({
 );
 
 /* ---------- SET VIGNETTE FILIPINA ---------- */
-export const PhilippinesSet: React.FC<{ p: V3 }> = ({ p }) => (
+export const PhilippinesSet: React.FC<{ p: V3; t?: number }> = ({ p, t = 0 }) => (
   <group position={p}>
     <Room p={[0, 0, 0]} floor="#93a06b" />
+    {/* bendera Filipina di samping gerbang kampus (v2) */}
+    <FlagProp p={[-3.15, 0, -4.15]} kind="PH" t={t} poleH={2.6} fw={0.85} fh={0.56} />
     <group position={[0, 0, -4.4]}>
       {[-2.3, 2.3].map((x) => (
         <group key={x} position={[x, 0, 0]}>
@@ -611,14 +669,13 @@ export const PhilippinesSet: React.FC<{ p: V3 }> = ({ p }) => (
         <meshStandardMaterial color="#c9a44c" metalness={0.5} roughness={0.4} />
       </mesh>
     </group>
-    {/* papan pengumuman + plakat Gen kecil di bawahnya */}
+    {/* papan pengumuman (v2: plakat Gen DIHAPUS dari segmen asing) */}
     <group position={[3.6, 0, -3.2]} rotation={[0, -0.3, 0]}>
       <B p={[0, 1.35, -0.04]} s={[1.05, 1.5, 0.07]} c="#22303f" />
       <mesh position={[0, 1.35, 0]}>
         <planeGeometry args={[0.98, 1.42]} />
         <meshStandardMaterial map={announceTex()} roughness={0.85} />
       </mesh>
-      <group position={[0, 0.48, 0.02]}><GenPlaque size={0.34} /></group>
       <B p={[-0.35, 0.3, 0.05]} s={[0.06, 0.62, 0.06]} c="#3a2c1c" />
       <B p={[0.35, 0.3, 0.05]} s={[0.06, 0.62, 0.06]} c="#3a2c1c" />
     </group>
