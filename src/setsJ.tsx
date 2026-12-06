@@ -627,7 +627,7 @@ export const PendaftaranOffice: React.FC<{ frame: number }> = ({ frame }) => (
       </group>
     ))}
     {/* papan nama ruangan + plakat Gen kecil di TENGAH */}
-    <group position={[15, 3.35, -16.55]}>
+    <group position={[13.4, 3.35, -16.55]}>
       <B p={[0, 0, -0.03]} s={[4.5, 1.04, 0.06]} c="#1d3a5c" />
       <mesh position={[0, 0, 0.008]}>
         <planeGeometry args={[4.4, 0.98]} />
@@ -636,7 +636,7 @@ export const PendaftaranOffice: React.FC<{ frame: number }> = ({ frame }) => (
       <group position={[0, 0, 0.05]}><GenPlaque size={0.36} /></group>
     </group>
     {/* papan pengumuman */}
-    <group position={[12.1, 2.2, -16.55]}>
+    <group position={[18.35, 2.2, -16.55]}>
       <B p={[0, 0, -0.03]} s={[1.35, 1.7, 0.05]} c="#5d4020" />
       <mesh position={[0, 0, 0.01]}>
         <planeGeometry args={[1.26, 1.6]} />
