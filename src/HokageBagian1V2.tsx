@@ -78,80 +78,47 @@ const CarryPaper: React.FC<{ p: V3; rotY: number }> = ({ p, rotY }) => (
 );
 
 const SHOTS: ShotDef[] = [
-  { // 1 — S1: halaman gedung, rantai bisikan antarponsel (kamera tenang)
-    start: 0, end: 110,
-    posA: [4.6, 1.75, 7.6], posB: [3.5, 1.55, 6.2],
-    lookA: [-1.5, 1.1, 1.7], lookB: [-1.1, 1.05, 1.9],
-    fov: 48,
-  },
-  { // 2 — S2: berdiri, berjalan masuk gedung, koridor, tiba di pintu walikota
-    start: 110, end: 206,
-    posA: [4.0, 1.8, 4.8], posB: [0.3, 1.7, -8.2],
-    lookA: [-0.9, 1.1, 1.6], lookB: [-0.9, 1.25, -13.2],
+  { start: 0, end: 110, fov: 50,
+    posA: [3.4, 2.4, 12.6], posB: [2.9, 2.15, 11.2], lookA: [-0.7, 1.8, -1.2], lookB: [-0.65, 1.7, -0.9] },
+  { start: 110, end: 190, fov: 48,
+    posA: [4.0, 1.8, 4.8], posB: [2.9, 1.85, -3.9], lookA: [-1.3, 1.15, 1.2], lookB: [0.7, 1.3, -6.4],
     mids: [
-      { at: 0.36, pos: [3.4, 1.85, -1.4], look: [1.5, 1.5, -5.2] },
-      { at: 0.7, pos: [2.1, 1.75, -6.4], look: [-0.8, 1.35, -9.8] },
-    ],
-    fov: 48,
-  },
-  { // 3 — S3+S4: KANTOR WALIKOTA — stempel 1, papan tahun 2005, kalender→2012
-    start: 206, end: 366,
-    posA: [3.1, 2.25, -10.2], posB: [1.55, 1.62, -11.95],
-    lookA: [-1.7, 1.75, -15.6], lookB: [-1.25, 1.16, -14.1],
-    mids: [{ at: 0.38, pos: [2.1, 1.85, -11.2], look: [-1.35, 1.32, -14.7] }],
-    fov: 47,
-  },
-  { // 4 — S5a: keluar walikota, meluncur di koridor menuju pintu gubernur
-    start: 366, end: 424,
-    posA: [1.7, 1.8, -11.7], posB: [4.5, 1.75, -8.7],
-    lookA: [-1.0, 1.25, -10.4], lookB: [6.9, 1.3, -10.0],
-    fov: 48,
-  },
-  { // 5 — S5b: KANTOR GUBERNUR — dokumen diletakkan, stempel 2, papan 2012
-    start: 424, end: 474,
-    posA: [9.8, 1.9, -10.9], posB: [8.8, 1.68, -11.9],
-    lookA: [6.1, 1.2, -13.8], lookB: [6.5, 1.32, -14.1],
-    mids: [{ at: 0.5, pos: [9.2, 1.78, -11.5], look: [6.5, 1.3, -13.9] }],
-    fov: 46,
-  },
-  { // 6 — S6a: ambil berkas di meja gubernur, keluar, koridor ke pendaftaran
-    start: 474, end: 545,
-    posA: [10.2, 1.9, -10.3], posB: [13.1, 1.8, -8.7],
-    lookA: [6.6, 1.15, -12.2], lookB: [15.0, 1.3, -9.9],
-    mids: [{ at: 0.42, pos: [9.2, 1.85, -8.5], look: [8.8, 1.2, -8.8] }],
-    fov: 48,
-  },
-  { // 7 — S6b: masuk PENDAFTARAN HOKAGE, map diletakkan di loket
-    start: 545, end: 580,
-    posA: [17.4, 1.85, -10.1], posB: [16.7, 1.72, -10.8],
-    lookA: [14.6, 1.15, -12.6], lookB: [14.7, 1.15, -12.7],
-    fov: 46,
-  },
-  { // 8 — S7a: loket pendaftaran — map dibuka, dokumen diserahkan ke pembawa
-    start: 580, end: 612,
-    posA: [17.0, 1.62, -10.85], posB: [16.6, 1.58, -11.1],
-    lookA: [14.9, 1.08, -12.6], lookB: [15.0, 1.08, -12.65],
-    fov: 44,
-  },
-  { // 9 — S7b: KANTOR HOKAGE — dokumen diletakkan, stempel 3, papan 2014–2019
-    start: 612, end: 703,
-    posA: [21.5, 1.95, -11.1], posB: [22.7, 1.74, -12.0],
-    lookA: [25.3, 1.3, -14.1], lookB: [25.0, 1.3, -14.0],
-    mids: [{ at: 0.45, pos: [22.2, 1.82, -11.6], look: [25.1, 1.3, -14.0] }],
-    fov: 47,
-  },
-  { // 10 — S8: era kedua kantor hokage — kalender 2019, stempel 4, papan 2019–2024
-    start: 703, end: 822,
-    posA: [22.95, 1.85, -11.5], posB: [23.55, 1.72, -12.2],
-    lookA: [25.1, 1.28, -13.95], lookB: [25.05, 1.28, -13.95],
-    fov: 46,
-  },
-  { // 11 — S9: dorong masuk ke dokumen empat stempel
-    start: 822, end: 936,
-    posA: [23.95, 1.68, -12.05], posB: [24.8, 1.4, -13.15],
-    lookA: [25.0, 1.2, -13.8], lookB: [25.02, 1.21, -13.75],
-    fov: 40,
-  },
+      { at: 0.38, pos: [3.3, 1.9, 1.1], look: [-1.2, 1.2, -0.9] },
+    ] },
+  { start: 190, end: 366, fov: 50,
+    posA: [4.3, 1.9, -6.35], posB: [2.5, 1.75, -10.55], lookA: [1.2, 1.35, -6.3], lookB: [-1.38, 1.25, -13.7],
+    mids: [
+      { at: 0.3, pos: [-0.7, 1.82, -8.55], look: [-0.8, 1.3, -10.8] },
+      { at: 0.46, pos: [-0.9, 1.84, -10.4], look: [-1.2, 1.35, -13.8] },
+      { at: 0.68, pos: [2.45, 1.88, -10.6], look: [-1.4, 1.38, -13.7] },
+    ] },
+  { start: 366, end: 424, fov: 48,
+    posA: [1.5, 1.85, -12.8], posB: [2.7, 1.75, -7.15], lookA: [-0.5, 1.3, -11.0], lookB: [5.0, 1.32, -9.1],
+    mids: [
+      { at: 0.42, pos: [0.5, 1.82, -11.6], look: [-0.75, 1.3, -9.3] },
+      { at: 0.75, pos: [-0.7, 1.76, -8.6], look: [1.6, 1.3, -8.5] },
+    ] },
+  { start: 424, end: 474, fov: 46,
+    posA: [9.4, 2.0, -10.4], posB: [8.2, 1.72, -10.6], lookA: [6.9, 1.3, -14.2], lookB: [6.95, 1.28, -13.9],
+    mids: [{ at: 0.5, pos: [8.7, 1.85, -11.0], look: [6.85, 1.3, -14.0] }] },
+  { start: 474, end: 545, fov: 48,
+    posA: [9.9, 1.9, -11.2], posB: [13.9, 1.8, -6.6], lookA: [6.6, 1.15, -12.2], lookB: [15.3, 1.5, -11.5],
+    mids: [
+      { at: 0.3, pos: [9.2, 1.88, -11.5], look: [7.0, 1.22, -11.9] },
+      { at: 0.64, pos: [7.3, 1.85, -10.7], look: [8.0, 1.28, -8.6] },
+      { at: 0.78, pos: [7.6, 1.8, -7.7], look: [11.0, 1.32, -8.7] },
+    ] },
+  { start: 545, end: 580, fov: 52,
+    posA: [18.6, 2.0, -10.3], posB: [18.6, 2.0, -10.2], lookA: [15.4, 1.25, -12.6], lookB: [15.3, 1.25, -12.8] },
+  { start: 580, end: 612, fov: 46,
+    posA: [18.5, 1.8, -10.2], posB: [18.2, 1.74, -10.5], lookA: [15.4, 1.12, -12.5], lookB: [15.45, 1.12, -12.55] },
+  { start: 612, end: 703, fov: 47,
+    posA: [21.9, 1.95, -11.2], posB: [23.1, 1.74, -12.1], lookA: [25.3, 1.3, -14.1], lookB: [25.05, 1.3, -13.95],
+    mids: [{ at: 0.45, pos: [22.5, 1.82, -11.7], look: [25.1, 1.3, -14.0] }] },
+  { start: 703, end: 822, fov: 46,
+    posA: [22.4, 1.9, -11.3], posB: [23.0, 1.78, -11.8], lookA: [25.1, 1.28, -13.95], lookB: [25.05, 1.28, -13.95] },
+  { start: 822, end: 936, fov: 40,
+    posA: [26.8, 1.7, -11.9], posB: [25.5, 1.45, -13.1], lookA: [25.05, 1.2, -13.85], lookB: [25.08, 1.2, -13.8] },
 ];
 const shotAt = shotAtFactory(SHOTS);
 
@@ -187,17 +154,17 @@ const PROTA_SEGS: WSeg[] = [
   { f0: 158, f1: 182, a: [0.9, 0, -1.6], b: [1.5, 0, -4.7] },
   { f0: 182, f1: 206, a: [1.5, 0, -4.7], b: [-0.6, 0, -8.6] },
   { f0: 206, f1: 218, a: [-0.6, 0, -8.6], b: [-1.0, 0, -10.2] },
-  { f0: 218, f1: 236, a: [-1.0, 0, -10.2], b: [-1.4, 0, -12.2] },
-  { f0: 366, f1: 380, a: [-1.4, 0, -12.2], b: [-1.0, 0, -10.2] },
+  { f0: 218, f1: 236, a: [-1.0, 0, -10.2], b: [-0.9, 0, -12.25] },
+  { f0: 366, f1: 380, a: [-0.9, 0, -12.25], b: [-1.0, 0, -10.2] },
   { f0: 380, f1: 392, a: [-1.0, 0, -10.2], b: [-0.5, 0, -8.2] },
   { f0: 392, f1: 424, a: [-0.5, 0, -8.2], b: [3.6, 0, -8.2] },
   { f0: 445, f1: 458, a: [7.0, 0, -8.6], b: [7.0, 0, -10.3] },
-  { f0: 458, f1: 472, a: [7.0, 0, -10.3], b: [6.6, 0, -12.2] },
-  { f0: 486, f1: 508, a: [6.6, 0, -12.2], b: [7.0, 0, -10.0] },
+  { f0: 458, f1: 472, a: [7.0, 0, -10.3], b: [7.3, 0, -12.3] },
+  { f0: 486, f1: 508, a: [7.3, 0, -12.3], b: [7.0, 0, -10.0] },
   { f0: 508, f1: 518, a: [7.0, 0, -10.0], b: [7.6, 0, -8.3] },
   { f0: 518, f1: 545, a: [7.6, 0, -8.3], b: [11.6, 0, -8.2] },
   { f0: 545, f1: 556, a: [15.0, 0, -8.8], b: [15.0, 0, -10.2] },
-  { f0: 556, f1: 564, a: [15.0, 0, -10.2], b: [14.7, 0, -11.5] },
+  { f0: 556, f1: 564, a: [15.0, 0, -10.2], b: [15.6, 0, -11.55] },
   { f0: 638, f1: 652, a: [19.4, 0, -13.3], b: [21.5, 0, -13.0] },
   { f0: 652, f1: 668, a: [21.5, 0, -13.0], b: [24.2, 0, -12.7] },
 ];
@@ -208,7 +175,7 @@ const OFFW_SEGS: WSeg[] = [
 const AIDE_SEGS: WSeg[] = [
   { f0: 604, f1: 612, a: [16.7, 0, -12.95], b: [18.7, 0, -13.3] },
   { f0: 612, f1: 624, a: [20.6, 0, -13.25], b: [24.0, 0, -13.1] },
-  { f0: 632, f1: 656, a: [24.0, 0, -13.1], b: [22.9, 0, -11.95] },
+  { f0: 632, f1: 656, a: [24.0, 0, -13.1], b: [28.9, 0, -12.55] },
 ];
 
 const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
@@ -233,9 +200,9 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
 
   /* rantai bisikan S1 (sinkron bunyi bisik 0,55/1,45/2,35 dtk) */
   const hops: [number, number, V3, V3][] = [
-    [14, 40, [-2.55, 1.35, 2.02], [1.15, 1.35, 3.18]],
-    [42, 68, [1.15, 1.35, 3.18], [-0.85, 1.05, 2.0]],
-    [70, 96, [-0.85, 1.05, 2.0], [3.3, 1.35, 0.75]],
+    [14, 40, [-2.2, 1.35, 2.02], [2.15, 1.35, 4.08]],
+    [42, 68, [2.15, 1.35, 4.08], [-0.85, 1.05, 2.0]],
+    [70, 96, [-0.85, 1.05, 2.0], [4.75, 1.35, -1.05]],
   ];
 
   return (
@@ -263,19 +230,19 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
         <group>
           <CourtyardSet frame={f} />
           {/* warga A duduk di bangku, berponsel */}
-          <Fig p={[-2.7, 0, 1.7]} face="type" gear={{ kind: "cap", color: "#4a6b8a" }}
+          <Fig p={[-2.35, 0, 1.7]} face="type" gear={{ kind: "cap", color: "#4a6b8a" }}
             shirt="#7a4a3a" lowerColor="#3d3d44" seated rotY={0.2}
             armR={-1.0} armL={-1.0} armRz={-0.2} armLz={0.2} headRx={0.32} />
-          <group position={[-2.55, 1.02, 2.02]} rotation={[-0.35, 0.2, 0]}><HandPhone /></group>
+          <group position={[-2.2, 1.02, 2.02]} rotation={[-0.35, 0.2, 0]}><HandPhone /></group>
           {/* warga B berdiri berponsel */}
-          <Fig p={[1.3, 0, 3.5]} face="type" shirt="#5d7a4a" lowerColor="#4c4238" rotY={Math.PI - 0.25}
+          <Fig p={[2.3, 0, 4.4]} face="type" shirt="#5d7a4a" lowerColor="#4c4238" rotY={Math.PI - 0.25}
             armR={-1.0} armL={-1.0} armRz={-0.2} armLz={0.2} headRx={0.32} />
-          <group position={[1.15, 1.02, 3.18]} rotation={[-0.35, Math.PI, 0]}><HandPhone /></group>
+          <group position={[2.15, 1.02, 4.08]} rotation={[-0.35, Math.PI, 0]}><HandPhone /></group>
           {/* warga C dekat tiang bendera */}
-          <Fig p={[3.6, 0, 0.4]} face="calm" gear={{ kind: "cap", color: "#31456b" }}
-            shirt="#94502e" lowerColor="#3d3d44" rotY={-1.29}
+          <Fig p={[5.0, 0, -1.4]} face="calm" gear={{ kind: "cap", color: "#31456b" }}
+            shirt="#94502e" lowerColor="#3d3d44" rotY={-1.05}
             armR={-1.0} armL={-1.0} armRz={-0.2} armLz={0.2} headRx={0.32} />
-          <group position={[3.3, 1.02, 0.75]} rotation={[-0.35, -1.1, 0]}><HandPhone /></group>
+          <group position={[4.75, 1.02, -1.05]} rotation={[-0.35, -0.9, 0]}><HandPhone /></group>
           {/* protagonis: duduk membaca ponsel, lalu berdiri & berjalan */}
           {f < 117 ? (
             <group>
@@ -414,7 +381,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             armL={f >= 582 && f < 596 ? -0.6 : -0.3} headRx={0.1} />
           {/* map di loket + dokumen yang dibuka */}
           {f >= 564 && (
-            <mesh position={[14.8, 1.19, -12.5]} rotation={[0, 0.15, 0]} castShadow>
+            <mesh position={[15.5, 1.19, -12.5]} rotation={[0, 0.15, 0]} castShadow>
               <boxGeometry args={[0.42, 0.04, 0.54]} />
               <meshStandardMaterial color="#8a4a2e" roughness={0.85} />
             </mesh>
@@ -455,7 +422,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
               armR={-0.3} armL={-0.3} headRx={0.1} />
           )}
           {/* staf berdiri di sisi ruangan */}
-          <Fig p={[22.7, 0, -12.3]} face="calm" shirt="#6b5a7a" lowerColor="#3d3d44" rotY={0.55}
+          <Fig p={[29.6, 0, -13.2]} face="calm" shirt="#6b5a7a" lowerColor="#3d3d44" rotY={-0.55}
             armR={-0.25 + Math.sin(f * 0.05) * 0.04} armL={-0.25} />
           {/* pembawa tiba dari pintu sisi, meletakkan dokumen */}
           {f >= 612 && f < 632 && (
